@@ -1,0 +1,382 @@
+/* ================================
+   SAFEZONE - Main Styles
+   ================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+    min-height: 100vh;
+}
+
+
+/* ================================
+   Header
+   ================================ */
+
+.top-header {
+    height: 70px;
+    background: #123c69;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.brand-icon {
+    font-size: 28px;
+}
+
+.header-subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+
+/* ================================
+   Main Layout
+   ================================ */
+
+.app-layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+
+/* ================================
+   Sidebar
+   ================================ */
+
+.sidebar {
+    width: 240px;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    padding: 25px 15px;
+    flex-shrink: 0;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    text-decoration: none;
+    color: #475569;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+.nav-item:hover {
+    background: #eef5fc;
+    color: #123c69;
+}
+
+.nav-item.active {
+    background: #dcecfb;
+    color: #123c69;
+    font-weight: bold;
+}
+
+
+/* ================================
+   Main Content
+   ================================ */
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+
+/* ================================
+   Welcome Section
+   ================================ */
+
+.welcome-section {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 35px;
+    margin-bottom: 35px;
+    border: 1px solid #e2e8f0;
+}
+
+.welcome-section h1 {
+    font-size: 32px;
+    color: #123c69;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* ================================
+   Sections
+   ================================ */
+
+.section {
+    margin-bottom: 35px;
+}
+
+.section h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: #1e293b;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.view-link {
+    text-decoration: none;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* ================================
+   Tool Cards
+   ================================ */
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.tool-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 25px;
+    transition: 0.2s ease;
+}
+
+.tool-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.tool-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.tool-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: #1e293b;
+}
+
+.tool-card p {
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+
+/* ================================
+   Buttons
+   ================================ */
+
+.primary-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+}
+
+
+/* ================================
+   Recent Activity
+   ================================ */
+
+.activity-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.activity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-item strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #1e293b;
+}
+
+.activity-item span:not(.risk-badge) {
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* ================================
+   Risk Badges
+   ================================ */
+
+.risk-badge {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.risk-badge.high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.risk-badge.medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.risk-badge.low {
+    background: #dcfce7;
+    color: #166534;
+}
+
+
+/* ================================
+   Safety Tip
+   ================================ */
+
+.safety-tip {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.tip-icon {
+    font-size: 28px;
+}
+
+.safety-tip h3 {
+    color: #123c69;
+    margin-bottom: 7px;
+}
+
+.safety-tip p {
+    color: #475569;
+    line-height: 1.5;
+}
+
+
+/* ================================
+   Footer
+   ================================ */
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 13px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+
+/* ================================
+   Responsive Design
+   ================================ */
+
+@media (max-width: 800px) {
+
+    .header-subtitle {
+        display: none;
+    }
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 10px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .nav-item {
+        white-space: nowrap;
+    }
+
+    .main-content {
+        padding: 25px 18px;
+    }
+
+    .tool-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h1 {
+        font-size: 26px;
+    }
+}

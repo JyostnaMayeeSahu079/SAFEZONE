@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forensic Scan History | SAFEZONE Cyber Audit</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%220%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <a href="/" class="brand-wrapper">
+            <div class="brand-icon-box">🛡️</div>
+            <div>
+                <div class="brand-title">SAFEZONE</div>
+                <div class="brand-subtitle">Cyber Threat & Scam Defense Suite</div>
+            </div>
+        </a>
+
+        <div class="header-actions">
+            <div class="system-status-pill">
+                <span class="pulse-dot"></span>
+                <span>Audit Database Online</span>
+            </div>
+            <a href="tel:1930" class="helpline-btn">🚨 Helpline 1930</a>
+            <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+        </div>
+    </header>
+
+    <!-- App Layout -->
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Core Operations</div>
+                <a href="/" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🏠</span><span>Dashboard</span></div>
+                </a>
+                <a href="/check-link" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🔗</span><span>Check Link</span></div>
+                    <span class="nav-badge">Phish Shield</span>
+                </a>
+                <a href="/check-message" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">💬</span><span>Check Message</span></div>
+                    <span class="nav-badge">NLP AI</span>
+                </a>
+                <a href="/screenshot" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📷</span><span>QR & Screenshot</span></div>
+                    <span class="nav-badge new">OpenCV</span>
+                </a>
+                <a href="/before-pay" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">💰</span><span>Before You Pay</span></div>
+                    <span class="nav-badge">UPI Safe</span>
+                </a>
+                <div class="nav-section-title">Threat Intelligence</div>
+                <a href="/radar" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📡</span><span>Scam Radar</span></div>
+                    <span class="nav-badge new">Live Feed</span>
+                </a>
+                <a href="/quiz" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🎯</span><span>Scam IQ Quiz</span></div>
+                </a>
+                <a href="/history" class="nav-item active">
+                    <div class="nav-item-left"><span class="nav-item-icon">📋</span><span>Scan History</span></div>
+                </a>
+                <a href="/threat-details" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🚨</span><span>Incident Dossier</span></div>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="hero-banner" style="padding: 28px 34px; margin-bottom: 26px;">
+                <div class="hero-tag">📋 Forensic Audit Logs</div>
+                <h1 style="font-size: 26px;">Complete Security Scan History</h1>
+                <p>
+                    Review all recorded link checks, message analyses, payment audits, and QR code scans stored securely in your local SQLite database.
+                </p>
+            </div>
+
+            <!-- Controls & Filters Bar -->
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; flex-wrap: wrap;">
+                <!-- Filter Pills -->
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="sample-chip" style="background: var(--cyber-cyan); color: #fff; font-weight: 700;" onclick="filterByType('all', this)">All Scans</button>
+                    <button type="button" class="sample-chip" onclick="filterByType('Link Check', this)">Links</button>
+                    <button type="button" class="sample-chip" onclick="filterByType('Message Check', this)">Messages</button>
+                    <button type="button" class="sample-chip" onclick="filterByType('Payment Check', this)">Payments</button>
+                    <button type="button" class="sample-chip" onclick="filterByType('QR Code Check', this)">QR Codes</button>
+                    <button type="button" class="sample-chip" onclick="filterByType('Screenshot Check', this)">Screenshots</button>
+                </div>
+
+                <!-- Action Buttons & Search -->
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input 
+                        type="text" 
+                        id="historySearchInput" 
+                        class="form-input" 
+                        placeholder="Search logs..." 
+                        style="padding: 8px 14px; font-size: 13px; width: 190px;"
+                        oninput="handleSearch(this.value)"
+                    >
+                    <button type="button" class="btn-secondary" onclick="exportHistoryCsv()" title="Export CSV file">
+                        📥 Export CSV
+                    </button>
+                    <button type="button" class="btn-secondary" style="border-color: rgba(244,63,94,0.4); color: #ff6b81;" onclick="confirmClearHistory()">
+                        🗑️ Clear All
+                    </button>
+                </div>
+            </div>
+
+            <!-- History List Container -->
+            <div class="activity-card" id="historyTableContainer">
+                <div style="padding: 40px; text-align: center; color: var(--text-muted);">
+                    Loading forensic scan history...
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Forensic Details Modal -->
+    <div id="detailsModal" class="modal-backdrop" onclick="closeDetailsModal(event)">
+        <div class="modal-window" onclick="event.stopPropagation()">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 14px; margin-bottom: 18px;">
+                <h3 id="modalScanType" style="font-size: 18px;">Scan Details</h3>
+                <button type="button" class="btn-secondary" style="padding: 4px 10px;" onclick="closeDetailsModal()">✕</button>
+            </div>
+            
+            <div id="modalBody"></div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; border-top: 1px solid var(--border-subtle); padding-top: 16px;">
+                <button type="button" class="btn-secondary" onclick="closeDetailsModal()">Close</button>
+                <button type="button" id="modalDossierBtn" class="btn-primary">View Full Incident Dossier →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 SAFEZONE | Advanced Cyber Defense & Scam Awareness Infrastructure</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    <script>
+        let allScans = [];
+        let currentFilter = 'all';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadHistory();
+        });
+
+        async function loadHistory() {
+            const container = document.getElementById("historyTableContainer");
+            try {
+                const response = await fetch("/api/history?limit=100");
+                const data = await response.json();
+
+                if (!data.success || !data.scans) {
+                    container.innerHTML = `<div style="padding:40px; text-align:center; color:var(--text-muted);">No scan logs found.</div>`;
+                    return;
+                }
+
+                allScans = data.scans;
+                renderScans(allScans);
+
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = `<div style="padding:40px; text-align:center; color:#ff6b81;">Failed to load database logs.</div>`;
+            }
+        }
+
+        function renderScans(scans) {
+            const container = document.getElementById("historyTableContainer");
+            if (!scans || scans.length === 0) {
+                container.innerHTML = `<div style="padding:40px; text-align:center; color:var(--text-muted);">No matching security scans recorded yet.</div>`;
+                return;
+            }
+
+            container.innerHTML = scans.map(scan => `
+                <div class="activity-item">
+                    <div class="activity-info" style="flex: 1; margin-right: 18px;">
+                        <h4>${escapeHtml(scan.input_data.substring(0, 90))}${scan.input_data.length > 90 ? '...' : ''}</h4>
+                        <div class="activity-meta">
+                            <span class="activity-type-pill">${escapeHtml(scan.scan_type)}</span>
+                            <span><strong>Risk Score:</strong> ${scan.risk_score}/100</span>
+                            <span>${escapeHtml(scan.threat_category || 'General')}</span>
+                            <span>🕒 ${escapeHtml(scan.created_at)}</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 14px;">
+                        <span class="risk-badge ${scan.badge_class}">${escapeHtml(scan.risk_level)}</span>
+                        <button type="button" class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="openDetailsModal(${scan.id})">
+                            Details
+                        </button>
+                        <button type="button" class="btn-secondary" style="padding: 6px 10px; font-size: 12px; color: #ff6b81;" onclick="deleteScan(${scan.id})" title="Delete record">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function filterByType(type, btnElement) {
+            currentFilter = type;
+            const buttons = document.querySelectorAll(".sample-chip");
+            buttons.forEach(b => {
+                b.style.background = "";
+                b.style.color = "";
+            });
+            if (btnElement) {
+                btnElement.style.background = "var(--cyber-cyan)";
+                btnElement.style.color = "#ffffff";
+            }
+
+            if (type === 'all') {
+                renderScans(allScans);
+            } else {
+                const filtered = allScans.filter(s => s.scan_type === type);
+                renderScans(filtered);
+            }
+        }
+
+        function handleSearch(query) {
+            const q = query.toLowerCase().trim();
+            if (!q) {
+                filterByType(currentFilter);
+                return;
+            }
+            const filtered = allScans.filter(s => 
+                (currentFilter === 'all' || s.scan_type === currentFilter) &&
+                (s.input_data.toLowerCase().includes(q) || 
+                 s.threat_category.toLowerCase().includes(q) || 
+                 s.risk_level.toLowerCase().includes(q))
+            );
+            renderScans(filtered);
+        }
+
+        async function deleteScan(id) {
+            if (!confirm("Delete this security scan log from database?")) return;
+            try {
+                const response = await fetch(`/api/history/${id}`, { method: "DELETE" });
+                const data = await response.json();
+                if (data.success) {
+                    showToast("Record deleted", "info");
+                    loadHistory();
+                } else {
+                    showToast(data.error || "Failed to delete", "error");
+                }
+            } catch (err) {
+                showToast("Connection error", "error");
+            }
+        }
+
+        async function confirmClearHistory() {
+            if (!confirm("Are you sure you want to delete ALL forensic scan history from SQLite? This cannot be undone.")) return;
+            try {
+                const response = await fetch("/api/history/clear", { method: "POST" });
+                const data = await response.json();
+                if (data.success) {
+                    showToast("All scan logs cleared!", "info");
+                    loadHistory();
+                } else {
+                    showToast(data.error || "Failed to clear history", "error");
+                }
+            } catch (err) {
+                showToast("Connection error", "error");
+            }
+        }
+
+        function openDetailsModal(id) {
+            const scan = allScans.find(s => s.id === id);
+            if (!scan) return;
+
+            document.getElementById("modalScanType").textContent = `${scan.scan_type} Details (#${scan.id})`;
+            const modalBody = document.getElementById("modalBody");
+            
+            modalBody.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <div>
+                        <span class="risk-badge ${scan.badge_class}">${escapeHtml(scan.risk_level)}</span>
+                        <span style="font-size: 13px; color: var(--text-muted); margin-left: 8px;">Score: ${scan.risk_score}/100</span>
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-muted);">🕒 ${escapeHtml(scan.created_at)}</div>
+                </div>
+
+                <div style="background: var(--bg-surface-elevated); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 16px;">
+                    <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Target Input Analyzed</div>
+                    <div style="font-family: var(--font-mono); font-size: 13px; word-break: break-all; margin-top: 4px;">${escapeHtml(scan.input_data)}</div>
+                </div>
+
+                <h4 style="font-size: 14px; margin-bottom: 8px; color: var(--cyber-cyan);">Forensic Findings</h4>
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
+                    ${(scan.findings || []).map(f => `
+                        <div style="background: var(--bg-card); padding: 10px 14px; border-left: 3px solid ${f.severity === 'critical' ? 'var(--threat-crimson)' : 'var(--cyber-cyan)'}; border-radius: 4px;">
+                            <strong style="font-size: 13px;">${escapeHtml(f.title)}</strong>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">${escapeHtml(f.desc)}</p>
+                        </div>
+                    `).join("") || '<p style="font-size:12px; color:var(--text-muted);">No major threat flags logged.</p>'}
+                </div>
+
+                <h4 style="font-size: 14px; margin-bottom: 8px; color: var(--shield-emerald);">Recommended Defense Steps</h4>
+                <ul style="padding-left: 20px; font-size: 13px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 4px;">
+                    ${(scan.recommendations || []).map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+                </ul>
+            `;
+
+            document.getElementById("modalDossierBtn").onclick = () => {
+                window.location.href = `/threat-details?id=${scan.id}`;
+            };
+
+            document.getElementById("detailsModal").style.display = "flex";
+        }
+
+        function closeDetailsModal(e) {
+            document.getElementById("detailsModal").style.display = "none";
+        }
+
+        function exportHistoryCsv() {
+            if (!allScans || allScans.length === 0) {
+                showToast("No scan records to export", "warning");
+                return;
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "ID,Scan Type,Risk Level,Risk Score,Target Data,Category,Date\n";
+
+            allScans.forEach(s => {
+                const cleanData = `"${(s.input_data || '').replace(/"/g, '""')}"`;
+                const cleanCat = `"${(s.threat_category || '').replace(/"/g, '""')}"`;
+                csvContent += `${s.id},"${s.scan_type}","${s.risk_level}",${s.risk_score},${cleanData},${cleanCat},"${s.created_at}"\n`;
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `safezone_forensic_history_${Date.now()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            showToast("CSV report downloaded successfully!", "success");
+        }
+    </script>
+</body>
+</html>

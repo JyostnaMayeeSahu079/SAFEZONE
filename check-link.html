@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Link & URL | SAFEZONE Phish Shield</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%220%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <a href="/" class="brand-wrapper">
+            <div class="brand-icon-box">🛡️</div>
+            <div>
+                <div class="brand-title">SAFEZONE</div>
+                <div class="brand-subtitle">Cyber Threat & Scam Defense Suite</div>
+            </div>
+        </a>
+
+        <div class="header-actions">
+            <div class="system-status-pill">
+                <span class="pulse-dot"></span>
+                <span>Phish Shield Engine Online</span>
+            </div>
+            <a href="tel:1930" class="helpline-btn">🚨 Helpline 1930</a>
+            <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+        </div>
+    </header>
+
+    <!-- App Layout -->
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Core Operations</div>
+                <a href="/" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🏠</span><span>Dashboard</span></div>
+                </a>
+                <a href="/check-link" class="nav-item active">
+                    <div class="nav-item-left"><span class="nav-item-icon">🔗</span><span>Check Link</span></div>
+                    <span class="nav-badge">Phish Shield</span>
+                </a>
+                <a href="/check-message" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">💬</span><span>Check Message</span></div>
+                    <span class="nav-badge">NLP AI</span>
+                </a>
+                <a href="/screenshot" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📷</span><span>QR & Screenshot</span></div>
+                    <span class="nav-badge new">OpenCV</span>
+                </a>
+                <a href="/before-pay" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">💰</span><span>Before You Pay</span></div>
+                    <span class="nav-badge">UPI Safe</span>
+                </a>
+                <div class="nav-section-title">Threat Intelligence</div>
+                <a href="/radar" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📡</span><span>Scam Radar</span></div>
+                    <span class="nav-badge new">Live Feed</span>
+                </a>
+                <a href="/quiz" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🎯</span><span>Scam IQ Quiz</span></div>
+                </a>
+                <a href="/history" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📋</span><span>Scan History</span></div>
+                </a>
+                <a href="/threat-details" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🚨</span><span>Incident Dossier</span></div>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="hero-banner" style="padding: 28px 34px; margin-bottom: 26px;">
+                <div class="hero-tag">🔗 Deep URL & Phishing Inspector</div>
+                <h1 style="font-size: 26px;">Analyze Suspicious Links Before Opening</h1>
+                <p>
+                    Inspect domain authenticity, SSL encryption status, brand typosquatting, high-risk TLDs, and credential harvesting patterns in real time.
+                </p>
+            </div>
+
+            <!-- Checker Form Container -->
+            <div class="checker-container">
+                <form id="linkCheckForm" onsubmit="handleLinkScan(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="urlInput">Enter Website URL or Domain to Inspect</label>
+                        <input 
+                            type="text" 
+                            id="urlInput" 
+                            class="form-input" 
+                            placeholder="e.g. http://sbi-kyc-update.xyz/login or https://paypal-security-alert.top"
+                            required
+                        >
+                    </div>
+
+                    <!-- Quick Sample Testing Chips -->
+                    <div class="sample-chips-row">
+                        <span class="sample-chip-label">Quick Test Scenarios:</span>
+                        <button type="button" class="sample-chip" onclick="fillAndScan('http://sbi-kyc-update.xyz/login')">
+                            ⚠️ Fake SBI KYC Phish
+                        </button>
+                        <button type="button" class="sample-chip" onclick="fillAndScan('http://192.168.1.100:8080/bank/login')">
+                            ⚠️ Raw IP Web Phish
+                        </button>
+                        <button type="button" class="sample-chip" onclick="fillAndScan('http://paypa1-account-verify.click/signin')">
+                            ⚠️ PayPal Typosquatting
+                        </button>
+                        <button type="button" class="sample-chip" onclick="fillAndScan('https://amazon.in/order-history')">
+                            ✅ Genuine Amazon Link
+                        </button>
+                    </div>
+
+                    <button type="submit" id="scanBtn" class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px;">
+                        🔍 Scan URL with Threat Engine
+                    </button>
+                </form>
+
+                <!-- Radar Scanning Loading State -->
+                <div id="radarLoader" class="radar-loader-wrapper">
+                    <div class="radar-loader"></div>
+                    <div class="radar-text">SCANNING DOMAIN HEURISTICS & REPUTATION...</div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">
+                        Verifying SSL certificates, brand lookalikes, TLD risk and blacklists
+                    </p>
+                </div>
+
+                <!-- Live Results Card -->
+                <div id="resultCard" class="result-card">
+                    <div class="result-header">
+                        <div class="result-header-left">
+                            <span id="riskBadge" class="result-risk-badge danger">HIGH RISK</span>
+                            <div>
+                                <h3 id="resultHostname" style="font-size: 20px; font-family: var(--font-mono); margin-bottom: 2px;">example.com</h3>
+                                <div id="categoryTagsRow" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+                            </div>
+                        </div>
+
+                        <div class="result-score-circle">
+                            <span id="riskScoreNum" class="score-num">85</span>
+                            <span class="score-label">Risk Score / 100</span>
+                        </div>
+                    </div>
+
+                    <!-- Security Indicators Bar -->
+                    <div id="securityIndicators" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; padding: 14px; background: var(--bg-surface-elevated); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+                    </div>
+
+                    <!-- Forensic Findings -->
+                    <div class="findings-container">
+                        <h4 class="findings-title">🔎 Forensic Risk Breakdown</h4>
+                        <div id="findingsList"></div>
+                    </div>
+
+                    <!-- Recommendations Box -->
+                    <div class="recommendations-box">
+                        <h4>🛡️ Recommended Safety Actions</h4>
+                        <ul id="recommendationsList" class="recommendations-list"></ul>
+                    </div>
+
+                    <!-- Action Row -->
+                    <div class="result-actions-row">
+                        <span style="font-size: 12px; color: var(--text-muted);" id="scannedTimestamp">Scanned Just Now</span>
+                        <div style="display: flex; gap: 10px;">
+                            <button type="button" class="btn-secondary" onclick="exportCurrentReport()">
+                                🖨️ Export Threat Report
+                            </button>
+                            <a href="/before-pay" class="btn-secondary">
+                                Check Payment Safety →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education / Safety Tip Card -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 24px 28px; display: flex; align-items: flex-start; gap: 16px;">
+                <span style="font-size: 28px;">💡</span>
+                <div>
+                    <h3 style="font-size: 15px; margin-bottom: 4px;">How Cybercriminals Mimic Real Banks</h3>
+                    <p style="font-size: 13px; color: var(--text-secondary);">
+                        Phishers register domains like <code>sbi-kyc.top</code> or replace letters like <code>l</code> with <code>1</code> (e.g. <code>paypa1.com</code>). 
+                        Always check the main address right before the <code>.com</code> or <code>.gov.in</code>. Legitimate banks NEVER ask you to re-activate your account over third-party domains.
+                    </p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 SAFEZONE | Advanced Cyber Defense & Scam Awareness Infrastructure</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    <script>
+        let currentScanResult = null;
+
+        // Auto-populate from URL query param if present
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const queryUrl = params.get("url");
+            if (queryUrl) {
+                document.getElementById("urlInput").value = queryUrl;
+                handleLinkScan();
+            }
+        });
+
+        function fillAndScan(sampleUrl) {
+            document.getElementById("urlInput").value = sampleUrl;
+            handleLinkScan();
+        }
+
+        async function handleLinkScan(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById("urlInput");
+            const url = input.value.trim();
+            if (!url) return;
+
+            const loader = document.getElementById("radarLoader");
+            const resultCard = document.getElementById("resultCard");
+            const scanBtn = document.getElementById("scanBtn");
+
+            loader.style.display = "flex";
+            resultCard.style.display = "none";
+            scanBtn.disabled = true;
+
+            try {
+                const response = await fetch("/api/scan/link", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ url: url })
+                });
+
+                const data = await response.json();
+                loader.style.display = "none";
+                scanBtn.disabled = false;
+
+                if (!data.success) {
+                    showToast(data.error || "Failed to scan link", "error");
+                    return;
+                }
+
+                currentScanResult = data.result;
+                renderResult(data.result);
+                showToast("Security scan complete!", data.result.badge_class === "danger" ? "danger" : "success");
+
+            } catch (err) {
+                loader.style.display = "none";
+                scanBtn.disabled = false;
+                showToast("Network connection error", "error");
+                console.error(err);
+            }
+        }
+
+        function renderResult(res) {
+            const resultCard = document.getElementById("resultCard");
+            const riskBadge = document.getElementById("riskBadge");
+            const resultHostname = document.getElementById("resultHostname");
+            const riskScoreNum = document.getElementById("riskScoreNum");
+            const categoryTagsRow = document.getElementById("categoryTagsRow");
+            const securityIndicators = document.getElementById("securityIndicators");
+            const findingsList = document.getElementById("findingsList");
+            const recommendationsList = document.getElementById("recommendationsList");
+            const scannedTimestamp = document.getElementById("scannedTimestamp");
+
+            // Card styling by severity
+            resultCard.className = `result-card ${res.badge_class}`;
+            riskBadge.className = `result-risk-badge ${res.badge_class}`;
+            riskBadge.textContent = res.risk_level;
+            resultHostname.textContent = res.hostname || res.clean_url;
+            riskScoreNum.textContent = res.risk_score;
+
+            // Categories
+            categoryTagsRow.innerHTML = (res.category_tags || []).map(tag => 
+                `<span class="nav-badge" style="background: rgba(255,255,255,0.06); color: var(--text-primary);">${escapeHtml(tag)}</span>`
+            ).join("");
+
+            // Indicators
+            securityIndicators.innerHTML = `
+                <div><small style="color:var(--text-muted)">PROTOCOL</small><div style="font-weight:700; color:${res.security_indicators.ssl?.includes('Insecure') ? '#ff6b81' : '#34d399'}">${escapeHtml(res.security_indicators.ssl || 'Unknown')}</div></div>
+                <div><small style="color:var(--text-muted)">HOST TYPE</small><div style="font-weight:700;">${escapeHtml(res.security_indicators.host_type || 'Domain')}</div></div>
+                <div><small style="color:var(--text-muted)">IMPERSONATION</small><div style="font-weight:700; color:${res.impersonated_brand ? '#ff6b81' : 'var(--text-primary)'}">${res.impersonated_brand ? `Mimics ${res.impersonated_brand.toUpperCase()}` : 'None Detected'}</div></div>
+            `;
+
+            // Findings
+            findingsList.innerHTML = res.findings.map(f => `
+                <div class="finding-item ${f.severity}">
+                    <div class="finding-item-title">
+                        <span>${escapeHtml(f.title)}</span>
+                        <span style="font-size: 11px; text-transform: uppercase; font-family: var(--font-mono); opacity: 0.8;">[${escapeHtml(f.severity)}]</span>
+                    </div>
+                    <div class="finding-item-desc">${escapeHtml(f.desc)}</div>
+                </div>
+            `).join("");
+
+            // Recommendations
+            recommendationsList.innerHTML = res.recommendations.map(r => `
+                <li>${escapeHtml(r)}</li>
+            `).join("");
+
+            scannedTimestamp.textContent = `Scanned at ${res.scanned_at}`;
+            resultCard.style.display = "block";
+            resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function exportCurrentReport() {
+            if (!currentScanResult) return;
+            // Redirect to threat-details with scan info or trigger print
+            window.location.href = `/threat-details?id=${currentScanResult.scan_id || ''}`;
+        }
+    </script>
+</body>
+</html>

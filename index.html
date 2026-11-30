@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFEZONE | AI-Powered Cyber Defense & Scam Safety Center</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%220%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <a href="/" class="brand-wrapper">
+            <div class="brand-icon-box">🛡️</div>
+            <div>
+                <div class="brand-title">SAFEZONE</div>
+                <div class="brand-subtitle">Cyber Threat & Scam Defense Suite</div>
+            </div>
+        </a>
+
+        <div class="header-actions">
+            <div class="system-status-pill">
+                <span class="pulse-dot"></span>
+                <span>Threat Engine v2.4 Active</span>
+            </div>
+
+            <a href="tel:1930" class="helpline-btn" title="National Cyber Crime Helpline (India: 1930)">
+                🚨 <span>Helpline 1930</span>
+            </a>
+
+            <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                🌙
+            </button>
+        </div>
+    </header>
+
+    <!-- App Layout -->
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Core Operations</div>
+                
+                <a href="/" class="nav-item active">
+                    <div class="nav-item-left">
+                        <span class="nav-item-icon">🏠</span>
+                        <span>Dashboard</span>
+                    </div>
+                </a>
+
+                <a href="/check-link" class="nav-item">
+                    <div class="nav-item-left">
+                        <span class="nav-item-icon">🔗</span>
+                        <span>Check Link</span>
+                    </div>
+                    <span class="nav-badge">Phish Shield</span>
+                </a>
+
+                <a href="/check-message" class="nav-item">
+                    <div class="nav-item-left">
+                        <span class="nav-item-icon">💬</span>
+                        <span>Check Message</span>
+                    </div>
+                    <span class="nav-badge">NLP AI</span>
+                </a>
+
+                <a href="/screenshot" class="nav-item">
+                    <div class="nav-item-left">
+                        <span class="nav-item-icon">📷</span>
+                        <span>QR & Screenshot</span>
+                    </div>
+                    <span class="nav-badge new">OpenCV OCR</span>
+                </a>
+
+                <a href="/before-pay" class="nav-item">
+                    <div class="nav-item-left">
+                        <span class="nav-item-icon">💰</span>
+                        <span>Before You Pay</span>
+                    </div>
+                    <span class="nav-badge">UPI Safe</span>
+                </a>
+
+                <div class="nav-section-title">Threat Intelligence</div>
+
+                <a href="/radar" class="nav-item">
+                    <div class="nav-item-left">
+                        <span class="nav-item-icon">📡</span>
+                        <span>Scam Radar</span>
+                    </div>
+                    <span class="nav-badge new">Live Feed</span>
+                </a>
+
+                <a href="/quiz" class="nav-item">
+                    <div class="nav-item-left">
+                        <span class="nav-item-icon">🎯</span>
+                        <span>Scam IQ Quiz</span>
+                    </div>
+                    <span class="nav-badge">Interactive</span>
+                </a>
+
+                <a href="/history" class="nav-item">
+                    <div class="nav-item-left">
+                        <span class="nav-item-icon">📋</span>
+                        <span>Scan History</span>
+                    </div>
+                </a>
+
+                <a href="/threat-details" class="nav-item">
+                    <div class="nav-item-left">
+                        <span class="nav-item-icon">🚨</span>
+                        <span>Incident Dossier</span>
+                    </div>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="cyber-shield-card">
+                    <h4>🛡️ Active Protection</h4>
+                    <p>Heuristic algorithms detect zero-day phishing, digital arrest extortion & UPI fraud.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Hero Banner -->
+            <section class="hero-banner">
+                <div class="hero-tag">🛡️ Real-Time Cyber Shield</div>
+                <h1>Stay Protected Before You Click, Pay, or Share</h1>
+                <p>
+                    Inspect suspicious links, SMS phishing, deceptive UPI QR codes, and coercive extortion messages. 
+                    Powered by multi-vector heuristics and database forensics.
+                </p>
+
+                <!-- Global Quick Scan Bar -->
+                <form class="quick-scan-bar" onsubmit="triggerQuickScan(event)">
+                    <span style="font-size: 18px;">🔍</span>
+                    <input 
+                        type="text" 
+                        id="quickScanInput" 
+                        class="quick-scan-input" 
+                        placeholder="Paste suspicious website URL, message snippet, or UPI handle for instant triage..."
+                    >
+                    <button type="submit" class="quick-scan-btn">Analyze Now</button>
+                </form>
+            </section>
+
+            <!-- Urgent Scam Flash Alert -->
+            <div style="background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.35); border-radius: var(--radius-md); padding: 16px 22px; margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+                <div style="display: flex; align-items: center; gap: 14px;">
+                    <span style="font-size: 24px;">🚨</span>
+                    <div>
+                        <strong style="color: #ff6b81; font-size: 14px;">HIGH ALERT: "Digital Arrest" & Skype Police Extortion</strong>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">
+                            Scammers posing as CBI/Police over video calls claiming your parcel has illegal narcotics. Indian Police NEVER interrogate over video calls!
+                        </p>
+                    </div>
+                </div>
+                <a href="/radar" class="btn-secondary" style="font-size: 12px; padding: 6px 14px; white-space: nowrap;">
+                    Read Advisory →
+                </a>
+            </div>
+
+            <!-- Statistics Overview -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📊 Security Operations Overview</h2>
+                    <span style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono);">SYNCED WITH SQLITE DATABASE</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper stat-icon-total">🔍</div>
+                        <div class="stat-content">
+                            <h3 id="statTotalScans">--</h3>
+                            <p>Total Scans Performed</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper stat-icon-high">🔴</div>
+                        <div class="stat-content">
+                            <h3 id="statHighRisk">--</h3>
+                            <p>High Risk Threats Flagged</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper stat-icon-safe">🟢</div>
+                        <div class="stat-content">
+                            <h3 id="statSafeChecks">--</h3>
+                            <p>Verified Safe Checks</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper stat-icon-avg">⚡</div>
+                        <div class="stat-content">
+                            <h3 id="statAvgScore">--</h3>
+                            <p>Average Threat Severity</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security Tools Suite -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">🛠️ Threat Analysis Tools</h2>
+                    <span style="font-size: 13px; color: var(--text-secondary);">Select an engine to begin deep inspection</span>
+                </div>
+
+                <div class="tool-grid">
+                    <!-- Link Checker -->
+                    <div class="tool-card">
+                        <span class="tool-badge">Phishing Engine</span>
+                        <div>
+                            <div class="tool-card-icon">🔗</div>
+                            <h3>Check Link & URL</h3>
+                            <p>
+                                Inspect URLs for brand typosquatting, zero-day phishing kits, suspicious TLDs, and credential harvesting forms.
+                            </p>
+                        </div>
+                        <a href="/check-link" class="btn-primary">
+                            Launch Link Scanner →
+                        </a>
+                    </div>
+
+                    <!-- Message Checker -->
+                    <div class="tool-card">
+                        <span class="tool-badge">NLP Classifier</span>
+                        <div>
+                            <div class="tool-card-icon">💬</div>
+                            <h3>Check Message & SMS</h3>
+                            <p>
+                                Analyze SMS, WhatsApp, and Telegram messages for digital arrest extortion, fake lottery wins, and job task scams.
+                            </p>
+                        </div>
+                        <a href="/check-message" class="btn-primary">
+                            Launch Message Scanner →
+                        </a>
+                    </div>
+
+                    <!-- Screenshot & QR -->
+                    <div class="tool-card">
+                        <span class="tool-badge">OpenCV & OCR</span>
+                        <div>
+                            <div class="tool-card-icon">📷</div>
+                            <h3>QR Code & Screenshot</h3>
+                            <p>
+                                Decode UPI QR codes to stop "Scan to Receive Money" fraud, and extract text from suspicious chat screenshots via OCR.
+                            </p>
+                        </div>
+                        <a href="/screenshot" class="btn-primary">
+                            Launch Image & QR Scanner →
+                        </a>
+                    </div>
+
+                    <!-- Before You Pay -->
+                    <div class="tool-card">
+                        <span class="tool-badge">UPI Fraud Shield</span>
+                        <div>
+                            <div class="tool-card-icon">💰</div>
+                            <h3>Before You Pay</h3>
+                            <p>
+                                Run a comprehensive safety audit before transferring funds to an unfamiliar UPI VPA, marketplace seller, or caller.
+                            </p>
+                        </div>
+                        <a href="/before-pay" class="btn-primary">
+                            Launch Payment Safety Audit →
+                        </a>
+                    </div>
+
+                    <!-- Scam Radar -->
+                    <div class="tool-card">
+                        <span class="tool-badge">Live Intelligence</span>
+                        <div>
+                            <div class="tool-card-icon">📡</div>
+                            <h3>Trending Scam Radar</h3>
+                            <p>
+                                Stay informed on the newest 2026 scam formats including fake electricity bill alerts, parcel delivery phish, and crypto ponzis.
+                            </p>
+                        </div>
+                        <a href="/radar" class="btn-secondary">
+                            Explore Threat Radar →
+                        </a>
+                    </div>
+
+                    <!-- Scam IQ Quiz -->
+                    <div class="tool-card">
+                        <span class="tool-badge">Simulator</span>
+                        <div>
+                            <div class="tool-card-icon">🎯</div>
+                            <h3>Scam IQ Challenge</h3>
+                            <p>
+                                Test your scam detection reflexes against realistic fraud scenarios and earn your Cyber Defense IQ Score.
+                            </p>
+                        </div>
+                        <a href="/quiz" class="btn-secondary">
+                            Take Scam Challenge →
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Activity from Database -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📋 Recent Live Security Checks</h2>
+                    <a href="/history" class="view-all-link">
+                        View Complete Scan History →
+                    </a>
+                </div>
+
+                <div class="activity-card" id="recentActivityList">
+                    <div style="padding: 30px; text-align: center; color: var(--text-muted);">
+                        Loading security logs from database...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency Guidance Banner -->
+            <section style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 18px;">
+                    <span style="font-size: 38px;">🛡️</span>
+                    <div>
+                        <h3 style="font-size: 17px; margin-bottom: 4px;">Victim of a Financial Cyber Fraud?</h3>
+                        <p style="font-size: 13px; color: var(--text-secondary);">
+                            Report within the <strong>Golden Hour (first 2 hours)</strong> to freeze unauthorized fund transfers before they leave the banking network.
+                        </p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <a href="tel:1930" class="btn-primary" style="background: linear-gradient(135deg, #ef4444 0%, #be123c 100%);">
+                        📞 Call 1930 Helpline
+                    </a>
+                    <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                        cybercrime.gov.in ↗
+                    </a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="/">Dashboard</a>
+            <a href="/check-link">Link Shield</a>
+            <a href="/check-message">Message Shield</a>
+            <a href="/screenshot">QR & Image</a>
+            <a href="/before-pay">Payment Audit</a>
+            <a href="/radar">Threat Radar</a>
+            <a href="/history">Forensic History</a>
+        </div>
+        <p>© 2026 SAFEZONE | Advanced Cyber Defense & Scam Awareness Infrastructure</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

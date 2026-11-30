@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code & Screenshot Analyzer | SAFEZONE Vision Shield</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%220%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+    <!-- Tesseract.js CDN for in-browser OCR image text extraction -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <a href="/" class="brand-wrapper">
+            <div class="brand-icon-box">🛡️</div>
+            <div>
+                <div class="brand-title">SAFEZONE</div>
+                <div class="brand-subtitle">Cyber Threat & Scam Defense Suite</div>
+            </div>
+        </a>
+
+        <div class="header-actions">
+            <div class="system-status-pill">
+                <span class="pulse-dot"></span>
+                <span>OpenCV Vision Engine Online</span>
+            </div>
+            <a href="tel:1930" class="helpline-btn">🚨 Helpline 1930</a>
+            <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+        </div>
+    </header>
+
+    <!-- App Layout -->
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Core Operations</div>
+                <a href="/" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🏠</span><span>Dashboard</span></div>
+                </a>
+                <a href="/check-link" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🔗</span><span>Check Link</span></div>
+                    <span class="nav-badge">Phish Shield</span>
+                </a>
+                <a href="/check-message" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">💬</span><span>Check Message</span></div>
+                    <span class="nav-badge">NLP AI</span>
+                </a>
+                <a href="/screenshot" class="nav-item active">
+                    <div class="nav-item-left"><span class="nav-item-icon">📷</span><span>QR & Screenshot</span></div>
+                    <span class="nav-badge new">OpenCV OCR</span>
+                </a>
+                <a href="/before-pay" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">💰</span><span>Before You Pay</span></div>
+                    <span class="nav-badge">UPI Safe</span>
+                </a>
+                <div class="nav-section-title">Threat Intelligence</div>
+                <a href="/radar" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📡</span><span>Scam Radar</span></div>
+                    <span class="nav-badge new">Live Feed</span>
+                </a>
+                <a href="/quiz" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🎯</span><span>Scam IQ Quiz</span></div>
+                </a>
+                <a href="/history" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📋</span><span>Scan History</span></div>
+                </a>
+                <a href="/threat-details" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🚨</span><span>Incident Dossier</span></div>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="hero-banner" style="padding: 28px 34px; margin-bottom: 26px;">
+                <div class="hero-tag">📷 Visual Forensic Engine</div>
+                <h1 style="font-size: 26px;">Inspect QR Codes & Chat Screenshots</h1>
+                <p>
+                    Prevent the infamous <strong>"Scan QR to Receive Money"</strong> scam with OpenCV payload decoding, 
+                    or perform optical character recognition (OCR) on screenshots of WhatsApp chats and bank SMS.
+                </p>
+            </div>
+
+            <!-- Mode Selection Tabs -->
+            <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+                <button type="button" id="tabQrBtn" class="btn-primary" onclick="switchMode('qr')" style="flex: 1;">
+                    🏁 QR Code Security Decoder (OpenCV)
+                </button>
+                <button type="button" id="tabOcrBtn" class="btn-secondary" onclick="switchMode('ocr')" style="flex: 1;">
+                    📝 Screenshot OCR & Scam Reader
+                </button>
+            </div>
+
+            <!-- Checker Container -->
+            <div class="checker-container">
+
+                <!-- Mode 1: QR Code Scanner -->
+                <div id="qrModeContainer">
+                    <div style="margin-bottom: 16px;">
+                        <h3 style="font-size: 16px; margin-bottom: 4px;">Upload or Paste QR Code Image</h3>
+                        <p style="font-size: 13px; color: var(--text-secondary);">
+                            Upload any payment QR, sticker, or chat image. SAFEZONE decodes the underlying payment payload to verify payee VPA and detect fraud.
+                        </p>
+                    </div>
+
+                    <!-- Drag and Drop Zone -->
+                    <div 
+                        id="dropzone" 
+                        class="dropzone-container"
+                        onclick="document.getElementById('fileInput').click()"
+                        ondragover="handleDragOver(event)"
+                        ondragleave="handleDragLeave(event)"
+                        ondrop="handleDrop(event)"
+                    >
+                        <div class="dropzone-icon">📷</div>
+                        <div class="dropzone-title">Click to upload or Drag & Drop Image here</div>
+                        <div class="dropzone-subtitle">Supports PNG, JPG, WEBP • You can also press <strong>Ctrl+V</strong> to paste from clipboard</div>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="handleFileSelected(event)">
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div id="imagePreviewBox" class="image-preview-wrapper">
+                        <img id="imagePreviewImg" class="image-preview-img" alt="Selected Preview">
+                        <button type="button" class="btn-secondary" style="position: absolute; top: 10px; right: 10px; padding: 4px 10px; font-size: 11px;" onclick="clearSelectedImage(event)">✕ Remove</button>
+                    </div>
+
+                    <!-- Sample Quick Test QR Codes -->
+                    <div class="sample-chips-row" style="margin-top: 18px;">
+                        <span class="sample-chip-label">Quick Test Sample QR:</span>
+                        <button type="button" class="sample-chip" onclick="generateAndScanSampleQR('upi://pay?pa=refund_officer01@ybl&pn=CustomerSupport&am=5000&tn=ScanToReceiveRefund')">
+                            ⚠️ "Scan to Receive ₹5,000" Scam QR
+                        </button>
+                        <button type="button" class="sample-chip" onclick="generateAndScanSampleQR('http://sbi-kyc-update.xyz/login')">
+                            ⚠️ Phishing Link QR Code
+                        </button>
+                        <button type="button" class="sample-chip" onclick="generateAndScanSampleQR('upi://pay?pa=verified_merchant@hdfcbank&pn=SupermarketStore&am=250')">
+                            ✅ Genuine Merchant Payment QR
+                        </button>
+                    </div>
+
+                    <button type="button" id="scanQrBtn" class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px; margin-top: 14px;" onclick="uploadAndScanQR()">
+                        🔍 Decode & Analyze QR Code
+                    </button>
+                </div>
+
+                <!-- Mode 2: Screenshot OCR Scanner -->
+                <div id="ocrModeContainer" style="display: none;">
+                    <div style="margin-bottom: 16px;">
+                        <h3 style="font-size: 16px; margin-bottom: 4px;">OCR Screenshot Scam Reader</h3>
+                        <p style="font-size: 13px; color: var(--text-secondary);">
+                            Extracts printed or typed text from chat screenshots, emails, or fake police notice letters and checks for extortion patterns.
+                        </p>
+                    </div>
+
+                    <div 
+                        class="dropzone-container"
+                        onclick="document.getElementById('ocrFileInput').click()"
+                    >
+                        <div class="dropzone-icon">🖼️</div>
+                        <div class="dropzone-title">Upload Screenshot to Extract & Scan Text</div>
+                        <div class="dropzone-subtitle">OCR runs in browser, protecting your privacy</div>
+                        <input type="file" id="ocrFileInput" accept="image/*" style="display: none;" onchange="handleOcrFileSelected(event)">
+                    </div>
+
+                    <div id="ocrStatusMsg" style="display: none; padding: 14px; margin-top: 14px; background: var(--bg-surface-elevated); border-radius: var(--radius-md); font-family: var(--font-mono); font-size: 13px; color: var(--cyber-cyan);"></div>
+
+                    <!-- Extracted Text Area -->
+                    <div style="margin-top: 16px;">
+                        <label class="form-label">Extracted Screenshot Text (editable if needed):</label>
+                        <textarea id="ocrExtractedText" class="form-textarea" placeholder="OCR extracted text will appear here. You can also paste text directly..." style="min-height: 100px;"></textarea>
+                    </div>
+
+                    <button type="button" id="scanOcrBtn" class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px; margin-top: 12px;" onclick="analyzeOcrText()">
+                        🔍 Analyze Extracted Text with NLP Engine
+                    </button>
+                </div>
+
+                <!-- Radar Loader -->
+                <div id="radarLoader" class="radar-loader-wrapper">
+                    <div class="radar-loader"></div>
+                    <div id="radarStatusText" class="radar-text">PROCESSING COMPUTER VISION PAYLOAD...</div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">
+                        Decoding matrix pixels and extracting recipient credentials
+                    </p>
+                </div>
+
+                <!-- Results Card -->
+                <div id="resultCard" class="result-card">
+                    <div class="result-header">
+                        <div class="result-header-left">
+                            <span id="riskBadge" class="result-risk-badge danger">HIGH RISK</span>
+                            <div>
+                                <h3 id="resultTypeTitle" style="font-size: 18px; margin-bottom: 4px;">Payload Decoded</h3>
+                                <div id="categoryTagsRow" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+                            </div>
+                        </div>
+
+                        <div class="result-score-circle">
+                            <span id="riskScoreNum" class="score-num">80</span>
+                            <span class="score-label">Risk Score / 100</span>
+                        </div>
+                    </div>
+
+                    <!-- Decoded Payload Box -->
+                    <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; margin-bottom: 24px;">
+                        <h4 style="font-size: 12px; font-weight: 700; color: var(--cyber-cyan); margin-bottom: 8px; text-transform: uppercase;">
+                            Decoded Raw Content
+                        </h4>
+                        <pre id="rawDecodedContent" style="white-space: pre-wrap; word-break: break-all; font-family: var(--font-mono); font-size: 13px; color: var(--text-primary);"></pre>
+                    </div>
+
+                    <!-- Forensic Findings -->
+                    <div class="findings-container">
+                        <h4 class="findings-title">🔎 Forensic Risk Breakdown</h4>
+                        <div id="findingsList"></div>
+                    </div>
+
+                    <!-- Recommendations Box -->
+                    <div class="recommendations-box">
+                        <h4>🛡️ Recommended Safety Actions</h4>
+                        <ul id="recommendationsList" class="recommendations-list"></ul>
+                    </div>
+
+                    <!-- Action Row -->
+                    <div class="result-actions-row">
+                        <span style="font-size: 12px; color: var(--text-muted);" id="scannedTimestamp">Scanned Just Now</span>
+                        <div style="display: flex; gap: 10px;">
+                            <button type="button" class="btn-secondary" onclick="exportCurrentReport()">
+                                🖨️ Export Threat Report
+                            </button>
+                            <a href="/before-pay" class="btn-secondary">
+                                Review Payment Safety Rules →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Educational Notice -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 24px 28px; display: flex; align-items: flex-start; gap: 16px;">
+                <span style="font-size: 28px;">💡</span>
+                <div>
+                    <h3 style="font-size: 15px; margin-bottom: 4px;">The Golden Law of QR Codes & UPI</h3>
+                    <p style="font-size: 13px; color: var(--text-secondary);">
+                        Remember: <strong>Scanning a QR code or typing your UPI PIN will NEVER receive money or credit your bank account.</strong> 
+                        Scanning a QR code is exclusively an instruction to SEND money. If any buyer, refund agent, or helpline instructs you to scan a QR code to claim your payment, it is an absolute scam.
+                    </p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Hidden Canvas for QR Code Generation / Testing -->
+    <canvas id="qrTestCanvas" style="display: none;"></canvas>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 SAFEZONE | Advanced Cyber Defense & Scam Awareness Infrastructure</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    <script>
+        let selectedImageFile = null;
+        let currentScanResult = null;
+        let activeMode = 'qr';
+
+        function switchMode(mode) {
+            activeMode = mode;
+            const tabQr = document.getElementById("tabQrBtn");
+            const tabOcr = document.getElementById("tabOcrBtn");
+            const qrContainer = document.getElementById("qrModeContainer");
+            const ocrContainer = document.getElementById("ocrModeContainer");
+            const resultCard = document.getElementById("resultCard");
+            resultCard.style.display = "none";
+
+            if (mode === 'qr') {
+                tabQr.className = "btn-primary";
+                tabOcr.className = "btn-secondary";
+                qrContainer.style.display = "block";
+                ocrContainer.style.display = "none";
+            } else {
+                tabQr.className = "btn-secondary";
+                tabOcr.className = "btn-primary";
+                qrContainer.style.display = "none";
+                ocrContainer.style.display = "block";
+            }
+        }
+
+        // Drag & Drop handlers
+        function handleDragOver(e) {
+            e.preventDefault();
+            document.getElementById("dropzone").classList.add("dragover");
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            document.getElementById("dropzone").classList.remove("dragover");
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            document.getElementById("dropzone").classList.remove("dragover");
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                processImageFile(e.dataTransfer.files[0]);
+            }
+        }
+
+        // Clipboard paste (Ctrl+V) handler
+        window.addEventListener("paste", (e) => {
+            const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+            for (let item of items) {
+                if (item.kind === 'file' && item.type.startsWith('image/')) {
+                    const blob = item.getAsFile();
+                    processImageFile(blob);
+                    showToast("Image pasted from clipboard!", "success");
+                    break;
+                }
+            }
+        });
+
+        function handleFileSelected(e) {
+            if (e.target.files && e.target.files[0]) {
+                processImageFile(e.target.files[0]);
+            }
+        }
+
+        function processImageFile(file) {
+            selectedImageFile = file;
+            const previewBox = document.getElementById("imagePreviewBox");
+            const previewImg = document.getElementById("imagePreviewImg");
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                previewBox.style.display = "block";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearSelectedImage(e) {
+            if (e) e.stopPropagation();
+            selectedImageFile = null;
+            document.getElementById("imagePreviewBox").style.display = "none";
+            document.getElementById("fileInput").value = "";
+        }
+
+        async function uploadAndScanQR() {
+            if (!selectedImageFile) {
+                showToast("Please select or paste an image containing a QR code", "warning");
+                return;
+            }
+
+            const loader = document.getElementById("radarLoader");
+            const resultCard = document.getElementById("resultCard");
+            const scanBtn = document.getElementById("scanQrBtn");
+            document.getElementById("radarStatusText").textContent = "DECODING QR MATRIX PIXELS WITH OPENCV...";
+
+            loader.style.display = "flex";
+            resultCard.style.display = "none";
+            scanBtn.disabled = true;
+
+            const formData = new FormData();
+            formData.append("file", selectedImageFile);
+
+            try {
+                const response = await fetch("/api/scan/qr", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+                loader.style.display = "none";
+                scanBtn.disabled = false;
+
+                if (!data.success) {
+                    showToast(data.message || data.error || "Failed to decode QR code", "error");
+                    return;
+                }
+
+                currentScanResult = data.result;
+                renderQrResult(data.result);
+                showToast("QR code decoded successfully!", "success");
+
+            } catch (err) {
+                loader.style.display = "none";
+                scanBtn.disabled = false;
+                showToast("Network connection error", "error");
+                console.error(err);
+            }
+        }
+
+        function renderQrResult(res) {
+            const analysis = res.analysis || {};
+            const sub = analysis.payment_analysis || analysis.url_analysis || analysis.text_analysis || {};
+
+            const resultCard = document.getElementById("resultCard");
+            const riskBadge = document.getElementById("riskBadge");
+            const resultTypeTitle = document.getElementById("resultTypeTitle");
+            const riskScoreNum = document.getElementById("riskScoreNum");
+            const categoryTagsRow = document.getElementById("categoryTagsRow");
+            const rawDecodedContent = document.getElementById("rawDecodedContent");
+            const findingsList = document.getElementById("findingsList");
+            const recommendationsList = document.getElementById("recommendationsList");
+            const scannedTimestamp = document.getElementById("scannedTimestamp");
+
+            const badgeClass = sub.badge_class || "danger";
+            resultCard.className = `result-card ${badgeClass}`;
+            riskBadge.className = `result-risk-badge ${badgeClass}`;
+            riskBadge.textContent = sub.risk_level || "HIGH RISK";
+            riskScoreNum.textContent = sub.risk_score || 80;
+            resultTypeTitle.textContent = analysis.type || "QR Payload";
+
+            categoryTagsRow.innerHTML = (sub.category_tags || [analysis.type || "QR"]).map(tag => 
+                `<span class="nav-badge" style="background: rgba(255,255,255,0.06); color: var(--text-primary);">${escapeHtml(tag)}</span>`
+            ).join("");
+
+            rawDecodedContent.textContent = res.raw_payload || "";
+
+            findingsList.innerHTML = (sub.findings || []).map(f => `
+                <div class="finding-item ${f.severity}">
+                    <div class="finding-item-title">
+                        <span>${escapeHtml(f.title)}</span>
+                        <span style="font-size: 11px; text-transform: uppercase; font-family: var(--font-mono); opacity: 0.8;">[${escapeHtml(f.severity)}]</span>
+                    </div>
+                    <div class="finding-item-desc">${escapeHtml(f.desc)}</div>
+                </div>
+            `).join("");
+
+            recommendationsList.innerHTML = (sub.recommendations || [
+                "Never scan a QR code to receive money.",
+                "Verify recipient VPA before typing PIN."
+            ]).map(r => `<li>${escapeHtml(r)}</li>`).join("");
+
+            scannedTimestamp.textContent = `Scanned at ${new Date().toLocaleTimeString()}`;
+            resultCard.style.display = "block";
+            resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        // Generate synthetic QR code using QuickChart API as image blob for demo testing
+        async function generateAndScanSampleQR(qrText) {
+            showToast("Generating sample QR image...", "info");
+            try {
+                const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(qrText)}`;
+                const resp = await fetch(qrUrl);
+                const blob = await resp.blob();
+                const file = new File([blob], "sample-qr.png", { type: "image/png" });
+                processImageFile(file);
+                showToast("Sample loaded! Click 'Decode & Analyze QR' to scan", "success");
+                uploadAndScanQR();
+            } catch (err) {
+                showToast("Could not load online sample QR. Please upload an image directly.", "warning");
+            }
+        }
+
+        // Mode 2: OCR Execution
+        async function handleOcrFileSelected(e) {
+            if (!e.target.files || !e.target.files[0]) return;
+            const file = e.target.files[0];
+            const statusMsg = document.getElementById("ocrStatusMsg");
+            const textarea = document.getElementById("ocrExtractedText");
+
+            statusMsg.style.display = "block";
+            statusMsg.textContent = "⌛ Initializing in-browser OCR engine (Tesseract)...";
+
+            try {
+                if (typeof Tesseract === "undefined") {
+                    throw new Error("Tesseract library not loaded");
+                }
+                statusMsg.textContent = "🔍 Recognizing characters from image pixels...";
+                const result = await Tesseract.recognize(file, 'eng', {
+                    logger: m => {
+                        if (m.status === 'recognizing text') {
+                            statusMsg.textContent = `🔍 Recognizing text: ${Math.round(m.progress * 100)}% complete...`;
+                        }
+                    }
+                });
+
+                statusMsg.textContent = "✅ OCR text extracted successfully!";
+                textarea.value = result.data.text.trim();
+                showToast("Screenshot text extracted!", "success");
+            } catch (err) {
+                console.error("OCR error:", err);
+                statusMsg.textContent = "⚠️ In-browser OCR could not process image. Please paste text directly into the box below.";
+                showToast("Please enter or paste the message text directly", "warning");
+            }
+        }
+
+        async function analyzeOcrText() {
+            const textarea = document.getElementById("ocrExtractedText");
+            const text = textarea.value.trim();
+            if (!text) {
+                showToast("Please extract or paste text to analyze", "warning");
+                return;
+            }
+
+            const loader = document.getElementById("radarLoader");
+            const resultCard = document.getElementById("resultCard");
+            const scanBtn = document.getElementById("scanOcrBtn");
+            document.getElementById("radarStatusText").textContent = "ANALYZING EXTRACTED TEXT PATTERNS...";
+
+            loader.style.display = "flex";
+            resultCard.style.display = "none";
+            scanBtn.disabled = true;
+
+            try {
+                const response = await fetch("/api/scan/screenshot", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text: text })
+                });
+
+                const data = await response.json();
+                loader.style.display = "none";
+                scanBtn.disabled = false;
+
+                if (!data.success) {
+                    showToast(data.error || "Analysis failed", "error");
+                    return;
+                }
+
+                currentScanResult = data.result;
+                renderOcrResult(data.result);
+                showToast("Screenshot text scan complete!", data.result.badge_class === "danger" ? "danger" : "success");
+
+            } catch (err) {
+                loader.style.display = "none";
+                scanBtn.disabled = false;
+                showToast("Network connection error", "error");
+                console.error(err);
+            }
+        }
+
+        function renderOcrResult(res) {
+            const resultCard = document.getElementById("resultCard");
+            const riskBadge = document.getElementById("riskBadge");
+            const resultTypeTitle = document.getElementById("resultTypeTitle");
+            const riskScoreNum = document.getElementById("riskScoreNum");
+            const categoryTagsRow = document.getElementById("categoryTagsRow");
+            const rawDecodedContent = document.getElementById("rawDecodedContent");
+            const findingsList = document.getElementById("findingsList");
+            const recommendationsList = document.getElementById("recommendationsList");
+            const scannedTimestamp = document.getElementById("scannedTimestamp");
+
+            resultCard.className = `result-card ${res.badge_class}`;
+            riskBadge.className = `result-risk-badge ${res.badge_class}`;
+            riskBadge.textContent = res.risk_level;
+            riskScoreNum.textContent = res.risk_score;
+            resultTypeTitle.textContent = (res.scam_categories && res.scam_categories[0]) || "Screenshot Analysis";
+
+            categoryTagsRow.innerHTML = (res.scam_categories || ["Screenshot"]).map(cat => 
+                `<span class="nav-badge" style="background: rgba(255,255,255,0.06); color: var(--text-primary);">${escapeHtml(cat)}</span>`
+            ).join("");
+
+            rawDecodedContent.textContent = res.input_text || "";
+
+            findingsList.innerHTML = (res.findings || []).map(f => `
+                <div class="finding-item ${f.severity}">
+                    <div class="finding-item-title">
+                        <span>${escapeHtml(f.title)}</span>
+                        <span style="font-size: 11px; text-transform: uppercase; font-family: var(--font-mono); opacity: 0.8;">[${escapeHtml(f.severity)}]</span>
+                    </div>
+                    <div class="finding-item-desc">${escapeHtml(f.desc)}</div>
+                </div>
+            `).join("");
+
+            recommendationsList.innerHTML = (res.recommendations || []).map(r => `<li>${escapeHtml(r)}</li>`).join("");
+            scannedTimestamp.textContent = `Scanned at ${res.scanned_at}`;
+            resultCard.style.display = "block";
+            resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function exportCurrentReport() {
+            if (!currentScanResult) return;
+            window.location.href = `/threat-details?id=${currentScanResult.scan_id || ''}`;
+        }
+    </script>
+</body>
+</html>

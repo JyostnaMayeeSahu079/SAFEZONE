@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scam IQ Challenge & Simulator | SAFEZONE Defense Training</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%220%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <a href="/" class="brand-wrapper">
+            <div class="brand-icon-box">🛡️</div>
+            <div>
+                <div class="brand-title">SAFEZONE</div>
+                <div class="brand-subtitle">Cyber Threat & Scam Defense Suite</div>
+            </div>
+        </a>
+
+        <div class="header-actions">
+            <div class="system-status-pill">
+                <span class="pulse-dot"></span>
+                <span>Cyber Simulator Online</span>
+            </div>
+            <a href="tel:1930" class="helpline-btn">🚨 Helpline 1930</a>
+            <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+        </div>
+    </header>
+
+    <!-- App Layout -->
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Core Operations</div>
+                <a href="/" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🏠</span><span>Dashboard</span></div>
+                </a>
+                <a href="/check-link" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🔗</span><span>Check Link</span></div>
+                    <span class="nav-badge">Phish Shield</span>
+                </a>
+                <a href="/check-message" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">💬</span><span>Check Message</span></div>
+                    <span class="nav-badge">NLP AI</span>
+                </a>
+                <a href="/screenshot" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📷</span><span>QR & Screenshot</span></div>
+                    <span class="nav-badge new">OpenCV</span>
+                </a>
+                <a href="/before-pay" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">💰</span><span>Before You Pay</span></div>
+                    <span class="nav-badge">UPI Safe</span>
+                </a>
+                <div class="nav-section-title">Threat Intelligence</div>
+                <a href="/radar" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📡</span><span>Scam Radar</span></div>
+                    <span class="nav-badge new">Live Feed</span>
+                </a>
+                <a href="/quiz" class="nav-item active">
+                    <div class="nav-item-left"><span class="nav-item-icon">🎯</span><span>Scam IQ Quiz</span></div>
+                    <span class="nav-badge">Interactive</span>
+                </a>
+                <a href="/history" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📋</span><span>Scan History</span></div>
+                </a>
+                <a href="/threat-details" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🚨</span><span>Incident Dossier</span></div>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="hero-banner" style="padding: 28px 34px; margin-bottom: 26px;">
+                <div class="hero-tag">🎯 Gamified Defense Simulator</div>
+                <h1 style="font-size: 26px;">Scam IQ Challenge: Test Your Scam Radar</h1>
+                <p>
+                    Can you spot subtle red flags in real-world phishing emails, extortion calls, and UPI tricks? 
+                    Test your scam reflexes against realistic scenarios and earn your Cyber Defense Rating.
+                </p>
+            </div>
+
+            <!-- Quiz Score & Progress Dashboard -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px;">
+                <div class="stat-card" style="padding: 18px 22px;">
+                    <div class="stat-icon-wrapper stat-icon-total">🎯</div>
+                    <div class="stat-content">
+                        <h3 id="currentScenarioNum">1 / 4</h3>
+                        <p>Scenario Progress</p>
+                    </div>
+                </div>
+
+                <div class="stat-card" style="padding: 18px 22px;">
+                    <div class="stat-icon-wrapper stat-icon-safe">⭐</div>
+                    <div class="stat-content">
+                        <h3 id="currentScoreDisplay">0 Pts</h3>
+                        <p>Cyber Defense Score</p>
+                    </div>
+                </div>
+
+                <div class="stat-card" style="padding: 18px 22px;">
+                    <div class="stat-icon-wrapper stat-icon-avg">🛡️</div>
+                    <div class="stat-content">
+                        <h3 id="defenseRankBadge">Novice</h3>
+                        <p>Defender Status</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Scenario Card -->
+            <div class="quiz-card" id="quizContainer">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 16px; margin-bottom: 20px;">
+                    <div>
+                        <span class="nav-badge" id="scenarioCategoryPill">Scam Simulation</span>
+                        <h2 id="scenarioTitle" style="font-size: 20px; margin-top: 6px;">Loading Scenario...</h2>
+                    </div>
+                    <div style="font-family: var(--font-mono); font-size: 13px; color: var(--text-muted);" id="scenarioSender">
+                        From: Unknown
+                    </div>
+                </div>
+
+                <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;">
+                    <strong>Context:</strong> <span id="scenarioContext">--</span>
+                </div>
+
+                <!-- Simulated Chat Message Bubble -->
+                <div class="quiz-scenario-box" id="scenarioMessage">
+                    Loading message payload...
+                </div>
+
+                <!-- Multiple Choice Options -->
+                <h4 style="font-size: 14px; margin-bottom: 12px; color: var(--cyber-cyan);">
+                    What is your immediate response?
+                </h4>
+                <div id="optionsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+
+                <!-- Feedback Area -->
+                <div id="feedbackBox" class="quiz-feedback">
+                    <h4 id="feedbackTitle" style="font-size: 15px; font-weight: 700; margin-bottom: 6px;"></h4>
+                    <p id="feedbackText" style="font-size: 13px;"></p>
+                    <button type="button" id="nextScenarioBtn" class="btn-primary" style="margin-top: 14px;" onclick="nextScenario()">
+                        Next Scenario →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Completion Summary (Hidden until end) -->
+            <div id="quizSummaryCard" class="checker-container" style="display: none; text-align: center; padding: 48px 32px;">
+                <div style="font-size: 54px; margin-bottom: 12px;">🏆</div>
+                <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 8px;">Simulation Complete!</h2>
+                <p style="font-size: 15px; color: var(--text-secondary); max-width: 580px; margin: 0 auto 24px;">
+                    You scored <strong id="finalScoreVal" style="color: var(--cyber-cyan); font-size: 20px;">100</strong> points.
+                    Your Cyber Defense IQ rating is <strong id="finalRankVal" style="color: var(--shield-emerald); font-size: 20px;">Master Cyber Guardian</strong>.
+                </p>
+                <div style="display: flex; gap: 12px; justify-content: center;">
+                    <button type="button" class="btn-primary" onclick="restartQuiz()">
+                        🔄 Retake Challenge
+                    </button>
+                    <a href="/" class="btn-secondary">
+                        Return to Dashboard
+                    </a>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 SAFEZONE | Advanced Cyber Defense & Scam Awareness Infrastructure</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    <script>
+        let scenarios = [];
+        let currentIndex = 0;
+        let totalScore = 0;
+        let answered = false;
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                const resp = await fetch("/api/quiz");
+                const data = await resp.json();
+                if (data.success && data.scenarios) {
+                    scenarios = data.scenarios;
+                    loadScenario(0);
+                }
+            } catch (err) {
+                console.error("Quiz load error:", err);
+            }
+        });
+
+        function loadScenario(idx) {
+            if (idx >= scenarios.length) {
+                showQuizSummary();
+                return;
+            }
+
+            answered = false;
+            const s = scenarios[idx];
+            document.getElementById("currentScenarioNum").textContent = `${idx + 1} / ${scenarios.length}`;
+            document.getElementById("scenarioTitle").textContent = s.title;
+            document.getElementById("scenarioCategoryPill").textContent = s.scam_type;
+            document.getElementById("scenarioSender").textContent = `Sender: ${s.sender}`;
+            document.getElementById("scenarioContext").textContent = s.context;
+            document.getElementById("scenarioMessage").textContent = `"${s.message}"`;
+
+            const feedbackBox = document.getElementById("feedbackBox");
+            feedbackBox.style.display = "none";
+
+            const optionsList = document.getElementById("optionsList");
+            optionsList.innerHTML = s.options.map(opt => `
+                <button type="button" class="quiz-option-btn" onclick="selectAnswer('${opt.id}', ${opt.is_correct})">
+                    <span>🔘</span> <span>${escapeHtml(opt.text)}</span>
+                </button>
+            `).join("");
+        }
+
+        function selectAnswer(optId, isCorrect) {
+            if (answered) return;
+            answered = true;
+
+            const s = scenarios[currentIndex];
+            const feedbackBox = document.getElementById("feedbackBox");
+            const feedbackTitle = document.getElementById("feedbackTitle");
+            const feedbackText = document.getElementById("feedbackText");
+
+            // Disable buttons
+            const buttons = document.querySelectorAll(".quiz-option-btn");
+            buttons.forEach(b => b.style.pointerEvents = "none");
+
+            if (isCorrect) {
+                totalScore += 25;
+                feedbackBox.className = "quiz-feedback correct";
+                feedbackTitle.textContent = "✅ EXCELLENT DEFENSE DECISION!";
+                feedbackText.textContent = `Correct! ${s.explanation}`;
+                showToast("+25 Defense Points!", "success");
+            } else {
+                feedbackBox.className = "quiz-feedback incorrect";
+                feedbackTitle.textContent = "🛑 VULNERABILITY EXPOSED!";
+                feedbackText.textContent = `That decision would compromise your security. ${s.explanation}`;
+                showToast("Scam trap triggered!", "danger");
+            }
+
+            document.getElementById("currentScoreDisplay").textContent = `${totalScore} Pts`;
+            updateRankBadge(totalScore);
+            feedbackBox.style.display = "block";
+            feedbackBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function updateRankBadge(score) {
+            const badge = document.getElementById("defenseRankBadge");
+            if (score >= 75) {
+                badge.textContent = "Shield Sentinel 🛡️";
+                badge.style.color = "var(--shield-emerald)";
+            } else if (score >= 50) {
+                badge.textContent = "Cyber Aware 👁️";
+                badge.style.color = "var(--cyber-cyan)";
+            } else if (score >= 25) {
+                badge.textContent = "Cautious ⚠️";
+                badge.style.color = "var(--alert-amber)";
+            } else {
+                badge.textContent = "Novice 🐣";
+            }
+        }
+
+        function nextScenario() {
+            currentIndex++;
+            loadScenario(currentIndex);
+        }
+
+        function showQuizSummary() {
+            document.getElementById("quizContainer").style.display = "none";
+            const summary = document.getElementById("quizSummaryCard");
+            document.getElementById("finalScoreVal").textContent = totalScore;
+            
+            let rank = "Novice Defender";
+            if (totalScore >= 100) rank = "Master Cyber Guardian 🛡️";
+            else if (totalScore >= 75) rank = "Advanced Defense Specialist ⚡";
+            else if (totalScore >= 50) rank = "Cyber Aware Citizen 👁️";
+
+            document.getElementById("finalRankVal").textContent = rank;
+            summary.style.display = "block";
+        }
+
+        function restartQuiz() {
+            currentIndex = 0;
+            totalScore = 0;
+            document.getElementById("currentScoreDisplay").textContent = "0 Pts";
+            document.getElementById("defenseRankBadge").textContent = "Novice";
+            document.getElementById("quizContainer").style.display = "block";
+            document.getElementById("quizSummaryCard").style.display = "none";
+            loadScenario(0);
+        }
+    </script>
+</body>
+</html>

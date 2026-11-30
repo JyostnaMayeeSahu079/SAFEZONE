@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Result Summary | SAFEZONE Cyber Shield</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%220%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <a href="/" class="brand-wrapper">
+            <div class="brand-icon-box">🛡️</div>
+            <div>
+                <div class="brand-title">SAFEZONE</div>
+                <div class="brand-subtitle">Cyber Threat & Scam Defense Suite</div>
+            </div>
+        </a>
+
+        <div class="header-actions">
+            <div class="system-status-pill">
+                <span class="pulse-dot"></span>
+                <span>Threat Engine Online</span>
+            </div>
+            <a href="tel:1930" class="helpline-btn">🚨 Helpline 1930</a>
+            <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+        </div>
+    </header>
+
+    <!-- App Layout -->
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Core Operations</div>
+                <a href="/" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🏠</span><span>Dashboard</span></div>
+                </a>
+                <a href="/check-link" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🔗</span><span>Check Link</span></div>
+                    <span class="nav-badge">Phish Shield</span>
+                </a>
+                <a href="/check-message" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">💬</span><span>Check Message</span></div>
+                    <span class="nav-badge">NLP AI</span>
+                </a>
+                <a href="/screenshot" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📷</span><span>QR & Screenshot</span></div>
+                    <span class="nav-badge new">OpenCV</span>
+                </a>
+                <a href="/before-pay" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">💰</span><span>Before You Pay</span></div>
+                    <span class="nav-badge">UPI Safe</span>
+                </a>
+                <div class="nav-section-title">Threat Intelligence</div>
+                <a href="/radar" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📡</span><span>Scam Radar</span></div>
+                    <span class="nav-badge new">Live Feed</span>
+                </a>
+                <a href="/quiz" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🎯</span><span>Scam IQ Quiz</span></div>
+                </a>
+                <a href="/history" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">📋</span><span>Scan History</span></div>
+                </a>
+                <a href="/threat-details" class="nav-item">
+                    <div class="nav-item-left"><span class="nav-item-icon">🚨</span><span>Incident Dossier</span></div>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="hero-banner" style="padding: 28px 34px; margin-bottom: 26px;">
+                <div class="hero-tag">🔍 Risk Assessment Engine</div>
+                <h1 style="font-size: 26px;">Security Risk Evaluation Summary</h1>
+                <p>
+                    Review detected threat indicators, algorithmic confidence metrics, and recommended defense actions.
+                </p>
+            </div>
+
+            <!-- Result Card -->
+            <div class="checker-container" id="resultContainer">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border-subtle); padding-bottom: 20px; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+                    <div>
+                        <span class="result-risk-badge danger" id="resRiskBadge">HIGH RISK</span>
+                        <h2 id="resTitle" style="font-size: 22px; margin-top: 10px; word-break: break-all;">
+                            Loading latest assessment...
+                        </h2>
+                        <div id="resCategoryPill" style="margin-top: 6px;"></div>
+                    </div>
+
+                    <div class="result-score-circle">
+                        <span id="resScoreNum" class="score-num" style="font-size: 42px;">--</span>
+                        <span class="score-label">Risk Score / 100</span>
+                    </div>
+                </div>
+
+                <!-- Findings List -->
+                <div class="findings-container">
+                    <h3 class="findings-title">🔎 Detected Risk Factors</h3>
+                    <div id="resFindingsList"></div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recommendations-box">
+                    <h4>🛡️ Recommended Safety Measures</h4>
+                    <ul id="resRecommendationsList" class="recommendations-list"></ul>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="result-actions-row">
+                    <a href="/history" class="btn-secondary">
+                        ← Back to History
+                    </a>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="/threat-details" class="btn-primary" id="resDossierBtn">
+                            View Official Incident Dossier →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 SAFEZONE | Advanced Cyber Defense & Scam Awareness Infrastructure</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                const resp = await fetch("/api/history?limit=1");
+                const data = await resp.json();
+                if (data.success && data.scans && data.scans.length > 0) {
+                    renderResult(data.scans[0]);
+                } else {
+                    document.getElementById("resTitle").textContent = "No recent scan found.";
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        function renderResult(s) {
+            document.getElementById("resTitle").textContent = s.input_data;
+            document.getElementById("resScoreNum").textContent = s.risk_score;
+
+            const badge = document.getElementById("resRiskBadge");
+            badge.className = `result-risk-badge ${s.badge_class}`;
+            badge.textContent = s.risk_level;
+
+            document.getElementById("resCategoryPill").innerHTML = `
+                <span class="nav-badge" style="background: rgba(255,255,255,0.08); color: var(--text-primary);">${escapeHtml(s.threat_category || 'General')}</span>
+            `;
+
+            document.getElementById("resFindingsList").innerHTML = (s.findings || []).map(f => `
+                <div class="finding-item ${f.severity}">
+                    <div class="finding-item-title">
+                        <span>${escapeHtml(f.title)}</span>
+                        <span style="font-size: 11px; text-transform: uppercase;">[${escapeHtml(f.severity)}]</span>
+                    </div>
+                    <div class="finding-item-desc">${escapeHtml(f.desc)}</div>
+                </div>
+            `).join("") || '<p style="font-size:13px; color:var(--text-muted);">No critical flags logged.</p>';
+
+            document.getElementById("resRecommendationsList").innerHTML = (s.recommendations || [
+                "Verify sender identity through official channels.",
+                "Never share OTPs, passwords, or UPI PINs."
+            ]).map(r => `<li>${escapeHtml(r)}</li>`).join("");
+
+            document.getElementById("resDossierBtn").href = `/threat-details?id=${s.id}`;
+        }
+    </script>
+</body>
+</html>
